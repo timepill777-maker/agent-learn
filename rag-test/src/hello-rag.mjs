@@ -25,6 +25,7 @@ const embeddings = new OpenAIEmbeddings({
   },
 });
 
+// 知识库：Document 列表
 const documents = [
   new Document({
     pageContent: `光光是一个活泼开朗的小男孩，他有一双明亮的大眼睛，总是带着灿烂的笑容。光光最喜欢的事情就是和朋友们一起玩耍，他特别擅长踢足球，每次在球场上奔跑时，就像一道阳光一样充满活力。`,
@@ -90,13 +91,14 @@ const documents = [
     },
   }),
 ];
-//用嵌入模型把这些文档向量化之后存入向量数据库。
+
+//把 7 个文档全部向量化后存入内存向量数据库
 const vectorStore = await MemoryVectorStore.fromDocuments(
   documents,
   embeddings,
 );
 
-// 并且返回一个 retriever，k 是 3 就是返回余弦相似度最大的 3 个 Document。
+//  创建检索器，k=3 表示每次检索返回最相似的 3 个文档
 const retriever = vectorStore.asRetriever({ k: 3 });
 
 const questions = [
